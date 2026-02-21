@@ -1,0 +1,9 @@
+- name: Esencial
+  multiplier: 0.9
+  deductible: 500
+- name: Balance
+  multiplier: 1.0
+  deductible: 300
+- name: Premium
+  multiplier: 1.1
+  deductible: 150

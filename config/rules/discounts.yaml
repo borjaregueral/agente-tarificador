@@ -1,0 +1,8 @@
+- rule_id: loyalty_gold
+  description: descuento fidelidad gold
+  rate: 0.08
+  condition: "loyalty_tier == 'gold'"
+- rule_id: private_garage
+  description: descuento garaje privado
+  rate: 0.04
+  condition: "garage_profile == 'private'"

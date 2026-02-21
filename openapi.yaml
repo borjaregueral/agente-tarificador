@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: Tarificador ADK PoC
+  version: "0.1.0"
+paths:
+  /v1/sessions:
+    post:
+      summary: Crear sesion
+      responses:
+        "200":
+          description: OK
+  /v1/sessions/{session_id}/messages:
+    post:
+      summary: Enviar mensaje de usuario
+      parameters:
+        - in: path
+          name: session_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /v1/sessions/{session_id}/events:
+    get:
+      summary: Eventos SSE en vivo
+      parameters:
+        - in: path
+          name: session_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /v1/quotes/{quote_id}/ui_payload:
+    get:
+      summary: UI payload
+      parameters:
+        - in: path
+          name: quote_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /v1/quotes/{quote_id}/commercial_copy:
+    get:
+      summary: Commercial copy
+      parameters:
+        - in: path
+          name: quote_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK

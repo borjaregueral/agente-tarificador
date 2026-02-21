@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tarificador-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tarificador-api
+  template:
+    metadata:
+      labels:
+        app: tarificador-api
+    spec:
+      containers:
+        - name: api
+          image: tarificador-api:local
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DGT_BASE_URL
+              value: "http://tarificador-api"
+            - name: MCP_BASE_URL
+              value: "http://tarificador-api"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tarificador-api
+spec:
+  selector:
+    app: tarificador-api
+  ports:
+    - port: 8000
+      targetPort: 8000

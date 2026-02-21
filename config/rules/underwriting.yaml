@@ -1,0 +1,4 @@
+- rule_id: max_claims
+  description: declinar si claims >= 5
+  condition: "claims_count_last3y >= 5"
+  action: "decline"
